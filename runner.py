@@ -11,8 +11,8 @@ def get_odin_path():
         # O odin4 foi adicionado ao bundle e está no diretório temporário _MEIPASS.
         return os.path.join(sys._MEIPASS, "odin4")
     else:
-        # Estamos rodando em ambiente de desenvolvimento (diretório atual).
-        return "odin4"
+        # Resolve the bundled binary relative to this module, not the caller's working directory.
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "odin4")
 
 ODIN_BIN_PATH = get_odin_path()
 # --- FIM DA LÓGICA PYINSTALLER ---

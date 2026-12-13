@@ -24,6 +24,17 @@ First, go to the Releases tab and download the latest executable "odin4gui" and 
 
 Another way to run it is by granting permission in the terminal and executing with `sudo`.
 
+### USB permissions
+
+For Samsung devices in Download Mode (USB ID `04e8:685d`), install the udev rule so Odin4 can access the device without running the GUI as root:
+
+```bash
+sudo install -Dm644 udev/51-odin4.rules /etc/udev/rules.d/51-odin4.rules
+sudo udevadm control --reload-rules
+```
+
+Unplug and reconnect the device after installing the rule. The rule grants access to the `plugdev` group and the active desktop user; make sure your account is in `plugdev` if your system does not grant `uaccess`.
+
 ## Images
 
 ![Print](images/image.png)
